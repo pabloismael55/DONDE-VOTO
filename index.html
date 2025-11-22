@@ -1,0 +1,118 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1" />
+  <title>DONDE VOTO</title>
+  <style>
+    :root {
+      --bg: #f7f8fa;
+      --card: #ffffff;
+      --text: #1f2937;
+      --accent: #00a6ff; /* celeste */
+      --border: #e5e7eb;
+    }
+    * { box-sizing: border-box; font-family: system-ui, -apple-system, Segoe UI, Roboto, Arial, sans-serif; }
+    body { margin: 0; background: var(--bg); color: var(--text); }
+    .wrap { max-width: 720px; margin: 40px auto; padding: 0 16px; }
+    .card {
+      background: var(--card); border: 1px solid var(--border); border-radius: 14px;
+      box-shadow: 0 6px 18px rgba(0,0,0,0.06); overflow: hidden;
+    }
+    header { padding: 22px; border-bottom: 1px solid var(--border); text-align: center; }
+    header h1 { margin: 0; font-size: 26px; letter-spacing: 0.5px; }
+    .imageBox { padding: 18px 22px; display: flex; justify-content: center; }
+    .imageBox img {
+      width: 180px; height: auto; border-radius: 12px; border: 1px solid var(--border); background: #fafafa;
+      object-fit: cover;
+    }
+    form { padding: 22px; display: grid; gap: 16px; }
+    .grid-2 { display: grid; grid-template-columns: 1fr 1fr; gap: 12px; }
+    label { font-size: 13px; color: #4b5563; margin-bottom: 6px; display: block; }
+    input[type="text"], select {
+      width: 100%; padding: 12px; border: 1px solid var(--border); border-radius: 10px; background: #fff; font-size: 15px;
+    }
+    .actions { padding: 22px; border-top: 1px solid var(--border); display: flex; justify-content: center; }
+    .btn {
+      appearance: none; border: none; border-radius: 12px; padding: 16px 24px; cursor: pointer; font-weight: 700; font-size: 16px;
+    }
+    .primary { background: var(--accent); color: #fff; width: 100%; max-width: 360px; }
+    .result {
+      padding: 22px; text-align: center; display: none;
+    }
+    .result.active { display: block; }
+    .link {
+      color: var(--accent); text-decoration: none; font-weight: 700;
+    }
+  </style>
+</head>
+<body>
+  <div class="wrap">
+    <div class="card">
+      <header>
+        <h1>DONDE VOTO</h1>
+      </header>
+
+      <div class="imageBox">
+        <!-- Reemplazá el src con tu imagen de urna -->
+        <img src="https://via.placeholder.com/320x200.png?text=Urna+con+sobre" alt="Urna con un sobre">
+      </div>
+
+      <form id="form">
+        <div class="grid-2">
+          <div>
+            <label for="nombre">Nombre</label>
+            <input id="nombre" name="nombre" type="text" placeholder="Nombre" />
+          </div>
+          <div>
+            <label for="apellido">Apellido</label>
+            <input id="apellido" name="apellido" type="text" placeholder="Apellido" />
+          </div>
+        </div>
+
+        <div class="grid-2">
+          <div>
+            <label for="tipo">Documento</label>
+            <select id="tipo" name="tipo">
+              <option value="DNI">DNI</option>
+              <option value="CI">CI</option>
+              <option value="CL">CL</option>
+              <option value="LE">LE</option>
+            </select>
+          </div>
+          <div>
+            <label for="numero">Número</label>
+            <input id="numero" name="numero" type="text" placeholder="Número de documento" />
+          </div>
+        </div>
+      </form>
+
+      <div class="actions">
+        <button class="btn primary" id="enviar">ENVIAR</button>
+      </div>
+
+      <div class="result" id="result">
+        <p>Tu lugar de voto es:</p>
+        <p>
+          <a class="link" href="https://maps.app.goo.gl/doy6rwnXN1vGMpP28" target="_blank" rel="noopener">
+            IPEM N°37 DR PABLO ISMAEL MOLINA
+          </a>
+        </p>
+      </div>
+    </div>
+  </div>
+
+  <script>
+    const enviar = document.getElementById('enviar');
+    const result = document.getElementById('result');
+
+    enviar.addEventListener('click', (e) => {
+      e.preventDefault();
+      // Siempre muestra el mismo resultado sin validar datos
+      result.classList.add('active');
+      // Opcional: hacer scroll al resultado
+      result.scrollIntoView({ behavior: 'smooth', block: 'center' });
+    });
+  </script>
+</body>
+</html>
